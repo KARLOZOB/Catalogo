@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EMANUEL | Catálogo</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body class="bg-white text-neutral-900 antialiased">
+<header class="sticky top-0 z-20 bg-white border-b border-neutral-200">
+  <div class="max-w-5xl mx-auto px-4 py-3 space-y-3">
+    <div class="flex items-center justify-between">
+      <h1 class="text-lg font-semibold tracking-wide">EMANUEL</h1>
+      <a id="waTop" target="_blank" rel="noopener" class="wa text-sm px-4 py-2">WhatsApp</a>
+    </div>
+    <input id="q" type="search" aria-label="Buscar" placeholder="Buscar equipo, procesador, RAM..." class="w-full rounded-full border border-neutral-300 px-4 py-2.5 text-base">
+    <div id="marcas" class="fila" aria-label="Marcas"></div>
+    <div id="tipos" class="fila" aria-label="Tipos de equipo"></div>
+  </div>
+</header>
+<main class="max-w-5xl mx-auto px-4 py-4">
+  <p id="estado" class="text-sm text-neutral-500 mb-3" role="status">Cargando catálogo...</p>
+  <div id="grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3"></div>
+</main>
+<dialog id="ficha" class="w-full max-w-lg rounded-2xl p-0"></dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
