@@ -130,7 +130,7 @@ function abrir(p) {
   var c = el('div', 'contenido');
   c.appendChild(foto(p));
   var fila = el('div', 'linea'), valor = el('div');
-  valor.appendChild(el('small', '', 'Precio'));
+  valor.appendChild(el('small', '', 'Precio al contado'));
   valor.appendChild(el('p', 'valor', precio(p.precioVenta)));
   fila.appendChild(valor);
   fila.appendChild(el('span', 'cod', 'COD: ' + p.id));
@@ -143,8 +143,8 @@ function abrir(p) {
   });
   c.appendChild(resumen);
   var tabla = el('div', 'tabla');
-  [['codigo', 'Código', p.id], ['tipo', 'Tipo', p.tipo], ['estado', 'Estado', p.estado], ['pantalla', 'Pantalla', p.pantalla],
-   ['chip', 'Procesador', p.procesador], ['chip', 'RAM', p.ram], ['chip', 'Ampliación RAM', p.adRam], ['disco', 'Disco', p.disco],
+  [['codigo', 'Código', p.id], ['tipo', 'Tipo', p.tipo], ['estado', 'Estado', p.estado], 
+   ['chip', 'Procesador', p.procesador],  ['chip', 'Ampliación RAM', p.adRam], 
    ['disco', 'Ampliación disco', p.adDisco], ['video', 'Video', p.video], ['energia', 'Batería', p.bateria],
    ['energia', 'Cargador', p.cargador], ['aviso', 'Detalles y fallas', p.detalles]].forEach(function (f) {
     if (!f[2]) return;
