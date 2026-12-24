@@ -43,3 +43,24 @@ h3 { font-size: 14px; margin-bottom: 6px; }
 .dato span:last-child { text-align: right; font-weight: 600; }
 @media (max-width: 600px) { dialog { margin-bottom: 0; border-radius: 16px 16px 0 0; } }
 :focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+
+/* Pop-up de ficha técnica */
+#ficha { overflow: hidden; background: #fff; max-height: 90dvh; }
+#ficha[open] { display: flex; flex-direction: column; }
+#ficha .asa { width: 40px; height: 4px; border-radius: 4px; background: var(--borde); margin: 8px auto 0; flex-shrink: 0; }
+#ficha .tope { padding: 8px 16px 12px; border-bottom: 1px solid #e2e2e2; }
+#ficha .cerrar { border: 1px solid var(--borde); border-radius: 999px; background: #f3f4f3; padding: 6px 12px; font-weight: 600; font-size: 13px; flex-shrink: 0; }
+#ficha .contenido { overflow-y: auto; padding: 16px; display: grid; gap: 14px; }
+#ficha .foto { border: 1px solid var(--borde); border-radius: 12px; overflow: hidden; cursor: default; }
+#ficha .der { background: var(--teal); color: #fff; }
+#ficha .valor { font: 700 28px Sora, system-ui, sans-serif; }
+#ficha .cod { background: #eeeeed; border-radius: 8px; padding: 4px 12px; font-size: 13px; }
+#ficha .specs { background: none; padding: 0; }
+#ficha .specs > div { border: 1px solid var(--borde); background: #f3f4f3; border-radius: 8px; padding: 8px; }
+#ficha .tabla { border: 1px solid var(--borde); border-radius: 12px; }
+#ficha .dato { align-items: center; padding: 9px 12px; }
+#ficha .dato:last-child { border-bottom: 0; }
+#ficha .rotulo { display: flex; align-items: center; gap: 8px; flex-shrink: 0; color: var(--suave); }
+#ficha svg { width: 18px; height: 18px; fill: none; stroke: var(--teal); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#ficha .pie { position: static; border-top: 1px solid #e2e2e2; }
+#ficha .pie a { width: 100%; min-height: 48px; }

@@ -102,36 +102,69 @@ function tarjeta(p) {
   c.appendChild(abajo);
   return c;
 }
+var ICONOS = {
+  codigo: '<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM20 14v6h-6"/>',
+  tipo: '<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M11 18h2"/>',
+  estado: '<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',
+  pantalla: '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
+  chip: '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
+  disco: '<rect x="3" y="7" width="18" height="10" rx="2"/><path d="M7 14h.01M11 14h.01"/>',
+  video: '<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/>',
+  energia: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+  aviso: '<path d="M12 3l10 18H2zM12 10v4M12 17h.01"/>'
+};
 function abrir(p) {
   var d = $('ficha');
   d.textContent = '';
-  var cab = el('div', 'cabeza linea');
-  cab.appendChild(el('h2', '', p.producto));
-  var x = el('button', 'enlace', 'Cerrar');
+  d.appendChild(el('div', 'asa'));
+  var tope = el('div', 'tope linea'), titulo = el('div');
+  titulo.appendChild(el('h2', '', p.producto));
+  titulo.appendChild(el('small', '', (p.tipo ? p.tipo + ', ' : '') + 'ficha técnica'));
+  tope.appendChild(titulo);
+  var x = el('button', 'cerrar', 'Cerrar ✕');
+  x.type = 'button';
   x.onclick = function () { d.close(); };
-  cab.appendChild(x);
-  d.appendChild(cab);
-  d.appendChild(foto(p));
-  var c = el('div', 'cuerpo');
-  c.appendChild(el('p', 'precio', precio(p.precioVenta)));
-  var lista = el('div');
-  [['Código', p.id], ['Tipo', p.tipo], ['Estado', p.estado], ['Pantalla', p.pantalla], ['Procesador', p.procesador],
-   ['RAM', p.ram], ['Ampliación RAM', p.adRam], ['Disco', p.disco], ['Ampliación disco', p.adDisco],
-   ['Video', p.video], ['Batería', p.bateria], ['Cargador', p.cargador], ['Detalles y fallas', p.detalles]].forEach(function (f) {
-    if (!f[1]) return;
-    var fila = el('div', 'dato');
-    fila.appendChild(el('span', 'tenue', f[0]));
-    fila.appendChild(el('span', '', f[1]));
-    lista.appendChild(fila);
+  tope.appendChild(x);
+  d.appendChild(tope);
+
+  var c = el('div', 'contenido');
+  c.appendChild(foto(p));
+  var fila = el('div', 'linea'), valor = el('div');
+  valor.appendChild(el('small', '', 'Precio'));
+  valor.appendChild(el('p', 'valor', precio(p.precioVenta)));
+  fila.appendChild(valor);
+  fila.appendChild(el('span', 'cod', 'COD: ' + p.id));
+  c.appendChild(fila);
+  var resumen = el('div', 'specs');
+  [['Pantalla', p.pantalla], ['RAM', p.ram], ['Disco', p.disco]].forEach(function (f) {
+    var caja = el('div', 'tenue', f[0]);
+    caja.appendChild(el('b', '', f[1] || '-'));
+    resumen.appendChild(caja);
   });
-  c.appendChild(lista);
+  c.appendChild(resumen);
+  var tabla = el('div', 'tabla');
+  [['codigo', 'Código', p.id], ['tipo', 'Tipo', p.tipo], ['estado', 'Estado', p.estado], ['pantalla', 'Pantalla', p.pantalla],
+   ['chip', 'Procesador', p.procesador], ['chip', 'RAM', p.ram], ['chip', 'Ampliación RAM', p.adRam], ['disco', 'Disco', p.disco],
+   ['disco', 'Ampliación disco', p.adDisco], ['video', 'Video', p.video], ['energia', 'Batería', p.bateria],
+   ['energia', 'Cargador', p.cargador], ['aviso', 'Detalles y fallas', p.detalles]].forEach(function (f) {
+    if (!f[2]) return;
+    var dato = el('div', 'dato'), rotulo = el('span', 'rotulo'), icono = el('span');
+    icono.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICONOS[f[0]] + '</svg>';
+    rotulo.appendChild(icono);
+    rotulo.appendChild(el('span', '', f[1]));
+    dato.appendChild(rotulo);
+    dato.appendChild(el('span', '', f[2]));
+    tabla.appendChild(dato);
+  });
+  c.appendChild(tabla);
   d.appendChild(c);
-  var pie = el('div', 'pie');
-  pie.appendChild(wa(p, 'principal'));
-  pie.firstChild.className = 'wa principal';
-  pie.firstChild.style.background = 'var(--verde)';
+
+  var pie = el('div', 'pie'), boton = wa(p, '');
+  boton.textContent = 'Consultar por WhatsApp';
+  pie.appendChild(boton);
   d.appendChild(pie);
   d.showModal();
+  c.scrollTop = 0;
 }
 function pintar() {
   var lista = DATA.filter(function (p) {
